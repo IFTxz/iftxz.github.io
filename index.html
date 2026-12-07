@@ -1,1 +1,939 @@
-<h1>Hello Worl</h1>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fritz Abednego (IFTxz) | Game Programmer &amp; Gameplay Systems Architect</title>
+  <meta name="description" content="Portfolio of Fritz Abednego (IFTxz / IFTx) — Game Programmer & Gameplay Systems Architect specializing in Unity, Godot 4, C#, C++, Combat Systems, and Multiplayer Networking." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 for crisp dev & gaming icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            terminal: {
+              bg: '#070b14',
+              surface: '#0d1322',
+              card: '#11192c',
+              border: '#1e293b',
+            },
+            neon: {
+              cyan: '#06b6d4',
+              bright: '#22d3ee',
+              emerald: '#10b981',
+            }
+          },
+          boxShadow: {
+            'neon': '0 0 25px -5px rgba(34, 211, 238, 0.25)',
+            'neon-strong': '0 0 35px -5px rgba(34, 211, 238, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle Grid Background & Custom Scrollbar */
+    body {
+      background-color: #070b14;
+      color: #e2e8f0;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(16, 185, 129, 0.06) 0%, transparent 45%),
+        linear-gradient(to right, rgba(30, 41, 59, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.22) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070b14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #06b6d4;
+    }
+
+    /* Blinking Terminal Cursor */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 1.1s infinite;
+    }
+
+    /* Modal Backdrop Fade */
+    .modal-enter {
+      animation: modalFadeIn 0.22s ease-out forwards;
+    }
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#070b14]/85 border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / Terminal Prompt -->
+      <a href="#hero" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/40 flex items-center justify-center text-cyan-400 font-mono font-bold text-sm group-hover:bg-cyan-500/20 group-hover:shadow-neon transition-all">
+          &gt;_
+        </span>
+        <span class="font-mono font-semibold text-slate-100 tracking-tight text-sm sm:text-base">
+          IFTxz<span class="text-cyan-400">.dev</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-400">
+        <a href="#about" class="hover:text-cyan-400 transition-colors">01. About &amp; Skills</a>
+        <a href="#projects" class="hover:text-cyan-400 transition-colors">02. Projects</a>
+        <a href="#experience" class="hover:text-cyan-400 transition-colors">03. Timeline</a>
+        <a href="#contact" class="hover:text-cyan-400 transition-colors">04. Contact</a>
+      </nav>
+
+      <!-- Desktop Quick GitHub CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/IFTxz" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-500/50 text-xs font-mono text-slate-200 transition-all">
+          <i class="fa-brands fa-github text-cyan-400"></i>
+          <span>@IFTxz</span>
+        </a>
+        <button id="mobile-menu-btn" aria-label="Toggle Navigation"
+                class="md:hidden p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-cyan-400 focus:outline-none">
+          <i class="fa-solid fa-bars text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800/80 bg-[#0a0f1d] px-4 pt-3 pb-5 space-y-2">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-mono text-slate-300 hover:bg-slate-800/70 hover:text-cyan-400">01. About &amp; Skills</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-mono text-slate-300 hover:bg-slate-800/70 hover:text-cyan-400">02. Featured Projects</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-mono text-slate-300 hover:bg-slate-800/70 hover:text-cyan-400">03. Experience &amp; Achievements</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-mono text-slate-300 hover:bg-slate-800/70 hover:text-cyan-400">04. Contact &amp; Socials</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" class="pt-14 pb-20 sm:pt-24 sm:pb-28 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12">
+      <div class="w-full lg:w-3/5 space-y-6">
+        <!-- Interactive Status Badge -->
+        <button id="status-toggle-btn" type="button" title="Click to cycle developer telemetry status"
+                class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 hover:border-cyan-400/70 text-xs font-mono text-cyan-300 shadow-neon transition-all cursor-pointer group">
+          <span class="relative flex h-2.5 w-2.5">
+            <span id="status-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span id="status-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+          </span>
+          <span id="status-text">STATUS: Open to Game Dev &amp; Systems Roles</span>
+          <i class="fa-solid fa-rotate text-[10px] text-slate-500 group-hover:text-cyan-400 transition-colors"></i>
+        </button>
+
+        <!-- Name & Headline -->
+        <div class="space-y-3">
+          <p class="font-mono text-sm sm:text-base text-cyan-400">
+            <span class="text-slate-500">$ whoami //</span> Fritz Abednego
+          </p>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+            Fritz Abednego
+          </h1>
+          <h2 class="text-xl sm:text-2xl lg:text-3xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-emerald-400">
+            Game Programmer &amp; Gameplay Systems Architect<span class="text-cyan-400 cursor-blink">_</span>
+          </h2>
+        </div>
+
+        <!-- Concise Summary -->
+        <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+          Architecting deterministic combat systems, frame-accurate state machines, authoritative multiplayer architectures, and hardware-to-engine telemetry pipelines. Building responsive, tactile player experiences in <span class="text-slate-200 font-medium">Unity</span>, <span class="text-slate-200 font-medium">Godot 4</span>, <span class="text-slate-200 font-medium">C#</span>, and <span class="text-slate-200 font-medium">C++</span>.
+        </p>
+
+        <!-- Quick Action Buttons -->
+        <div class="pt-2 flex flex-wrap items-center gap-3.5">
+          <a href="#projects"
+             class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm shadow-neon hover:shadow-neon-strong transition-all">
+            <i class="fa-solid fa-gamepad"></i>
+            <span>View Projects</span>
+          </a>
+          <a href="https://github.com/IFTxz" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/50 text-slate-200 font-medium text-sm transition-all">
+            <i class="fa-brands fa-github text-lg text-cyan-400"></i>
+            <span>GitHub (IFTxz)</span>
+          </a>
+          <a href="https://iftx.itch.io" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-emerald-400/50 text-slate-200 font-medium text-sm transition-all">
+            <i class="fa-brands fa-itch-io text-lg text-emerald-400"></i>
+            <span>itch.io (IFTx)</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Terminal Card: Live System Spec & Frame Budget Preview -->
+      <div class="w-full lg:w-2/5">
+        <div class="rounded-2xl bg-[#0b1120] border border-slate-800 shadow-2xl overflow-hidden">
+          <!-- Terminal Window Header -->
+          <div class="px-4 py-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+            </div>
+            <span class="font-mono text-xs text-slate-400">fritz@pens-lab:~/architect</span>
+            <span class="font-mono text-[11px] text-cyan-400">60 FPS</span>
+          </div>
+
+          <!-- Terminal Code Body -->
+          <div class="p-5 font-mono text-xs sm:text-sm space-y-3 text-slate-300 leading-relaxed">
+            <div>
+              <span class="text-emerald-400">➜</span> <span class="text-cyan-400">cat</span> developer_profile.json
+            </div>
+            <div class="pl-3 border-l-2 border-slate-800 space-y-1.5 text-slate-300">
+              <p><span class="text-slate-500">"alias":</span> <span class="text-amber-300">["IFTxz", "IFTx"]</span>,</p>
+              <p><span class="text-slate-500">"base":</span> <span class="text-cyan-300">"Game Technology @ PENS"</span>,</p>
+              <p><span class="text-slate-500">"focus":</span> [</p>
+              <p class="pl-4 text-emerald-300">"Combat &amp; Frame Data Systems",</p>
+              <p class="pl-4 text-emerald-300">"Netcode &amp; UDP Telemetry",</p>
+              <p class="pl-4 text-emerald-300">"Modular Gameplay Architecture"</p>
+              <p>],</p>
+              <p><span class="text-slate-500">"stack":</span> <span class="text-sky-300">"Unity | Godot 4 | C# | C++"</span></p>
+            </div>
+            <div class="pt-1 flex items-center justify-between text-xs text-slate-500 border-t border-slate-800/80">
+              <span>FixedDeltaTime: 0.0166s</span>
+              <span class="text-emerald-400">● Systems Nominal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT & CORE SKILLS SECTION ==================== -->
+    <section id="about" class="py-16 sm:py-24 border-t border-slate-800/70">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <p class="font-mono text-xs sm:text-sm text-cyan-400 mb-2">01 // ARCHITECTURE &amp; TOOLCHAIN</p>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">About &amp; Core Skills</h2>
+        </div>
+        <p class="text-slate-400 text-sm sm:text-base max-w-xl">
+          Focused on decoupled, data-driven game architecture—bridging crisp game feel on the client with reliable state synchronization across networks and custom hardware.
+        </p>
+      </div>
+
+      <!-- 4 Skill Domain Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Card 1: Gameplay & Combat Systems -->
+        <div class="p-6 rounded-2xl bg-[#0d1322]/90 border border-slate-800 hover:border-cyan-500/40 transition-all group">
+          <div class="flex items-center gap-3.5 mb-4">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:scale-105 transition-transform">
+              <i class="fa-solid fa-khanda text-lg"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-white">Gameplay &amp; Combat Systems</h3>
+              <p class="font-mono text-xs text-slate-400">Frame-Accurate Feel &amp; State Logic</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+            Designing modular character controllers, hierarchical state machines, input buffering, hitbox/hurtbox frame windows, and ScriptableObject-driven move data.
+          </p>
+          <div class="flex flex-wrap gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-cyan-300">Combat Systems</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-cyan-300">Frame Data &amp; Hitboxes</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-slate-300">State Machines</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-slate-300">Enemy AI</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Multiplayer Networking -->
+        <div class="p-6 rounded-2xl bg-[#0d1322]/90 border border-slate-800 hover:border-emerald-500/40 transition-all group">
+          <div class="flex items-center gap-3.5 mb-4">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
+              <i class="fa-solid fa-network-wired text-lg"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-white">Multiplayer Networking</h3>
+              <p class="font-mono text-xs text-slate-400">Real-Time Sync &amp; Backend APIs</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+            Implementing client-server state synchronization, RPC workflows, persistent player databases, and low-latency raw UDP socket telemetry.
+          </p>
+          <div class="flex flex-wrap gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-emerald-300">Netcode for GameObjects</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-emerald-300">FishNet</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-slate-300">UDP Sockets</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-slate-300">REST &amp; SQLite</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Engines & Languages -->
+        <div class="p-6 rounded-2xl bg-[#0d1322]/90 border border-slate-800 hover:border-cyan-500/40 transition-all group">
+          <div class="flex items-center gap-3.5 mb-4">
+            <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 group-hover:scale-105 transition-transform">
+              <i class="fa-solid fa-code text-lg"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-white">Engines &amp; Languages</h3>
+              <p class="font-mono text-xs text-slate-400">Core Runtime &amp; Backend Stack</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+            Strong foundation in object-oriented architecture, design patterns (Observer, Command, Strategy), memory-conscious C++, and full-stack game services.
+          </p>
+          <div class="flex flex-wrap gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-sky-300">Unity</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-sky-300">Godot 4</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-cyan-300">C#</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-cyan-300">C++</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-slate-300">GDScript</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-slate-300">Node.js / Express</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-slate-300">Python</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Tools & Diagnostics -->
+        <div class="p-6 rounded-2xl bg-[#0d1322]/90 border border-slate-800 hover:border-emerald-500/40 transition-all group">
+          <div class="flex items-center gap-3.5 mb-4">
+            <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
+              <i class="fa-solid fa-microchip text-lg"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-white">Tools &amp; Diagnostics</h3>
+              <p class="font-mono text-xs text-slate-400">Version Control, Asset Pipeline &amp; Packet Inspection</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+            Profiling network packets at the byte level, collaborating across multi-discipline teams with clean Git workflows, and integrating custom 3D assets &amp; microcontrollers.
+          </p>
+          <div class="flex flex-wrap gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-amber-300">Git &amp; GitHub</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-amber-300">Wireshark</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-slate-300">Blender</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-slate-300">ESP8266 / Embedded</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED PROJECTS SECTION ==================== -->
+    <section id="projects" class="py-16 sm:py-24 border-t border-slate-800/70">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div>
+          <p class="font-mono text-xs sm:text-sm text-cyan-400 mb-2">02 // ENGINEERING &amp; GAMEPLAY BUILDS</p>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">Featured Projects</h2>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div role="tablist" aria-label="Project Categories" class="inline-flex p-1.5 rounded-xl bg-slate-900/90 border border-slate-800 self-start md:self-auto">
+          <button type="button" data-filter="all"
+                  class="filter-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-mono font-medium bg-cyan-500 text-slate-950 transition-all">
+            All (5)
+          </button>
+          <button type="button" data-filter="gamedev"
+                  class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-mono font-medium text-slate-400 hover:text-white transition-all">
+            Game Dev
+          </button>
+          <button type="button" data-filter="systems"
+                  class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-mono font-medium text-slate-400 hover:text-white transition-all">
+            Systems &amp; Tools
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Project cards injected & managed via clean JS data model for effortless modal inspection -->
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE & ACHIEVEMENTS TIMELINE ==================== -->
+    <section id="experience" class="py-16 sm:py-24 border-t border-slate-800/70">
+      <div class="mb-12">
+        <p class="font-mono text-xs sm:text-sm text-cyan-400 mb-2">03 // EDUCATION, LEADERSHIP &amp; COMPETITIONS</p>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">Experience &amp; Achievements</h2>
+      </div>
+
+      <div class="relative pl-6 sm:pl-8 border-l-2 border-slate-800 space-y-10 max-w-4xl">
+
+        <!-- Item 1: Gameseed 2026 -->
+        <div class="relative group">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-cyan-400 ring-4 ring-[#070b14] group-hover:scale-125 transition-transform"></span>
+          <div class="p-6 rounded-2xl bg-[#0d1322]/90 border border-slate-800 hover:border-cyan-500/40 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/30 font-mono text-xs text-cyan-300">
+                <i class="fa-solid fa-trophy"></i> 2026 // National Game Dev Competition
+              </span>
+              <span class="font-mono text-xs text-slate-500">Gameseed 2026</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-white">Gameseed 2026 Participant &amp; Gameplay Developer</h3>
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+              Engineered core gameplay mechanics, rapid prototyping systems, and polished player feedback loops under strict competition milestones for Gameseed 2026.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 2: COMPFEST 18 Finalist -->
+        <div class="relative group">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-emerald-400 ring-4 ring-[#070b14] group-hover:scale-125 transition-transform"></span>
+          <div class="p-6 rounded-2xl bg-[#0d1322]/90 border border-slate-800 hover:border-emerald-500/40 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 font-mono text-xs text-emerald-300">
+                <i class="fa-solid fa-award"></i> Finalist // Indie Game Competition
+              </span>
+              <span class="font-mono text-xs text-slate-500">COMPFEST 18</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-white">COMPFEST 18 Finalist</h3>
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+              Selected among top national finalists at COMPFEST 18 (Universitas Indonesia), recognized for technical execution, cohesive game feel, and resilient systems architecture.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 3: Lead Programmer on 'We Got This Bro' -->
+        <div class="relative group">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-cyan-400 ring-4 ring-[#070b14] group-hover:scale-125 transition-transform"></span>
+          <div class="p-6 rounded-2xl bg-[#0d1322]/90 border border-slate-800 hover:border-cyan-500/40 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-sky-500/10 border border-sky-500/30 font-mono text-xs text-sky-300">
+                <i class="fa-solid fa-terminal"></i> Technical Leadership
+              </span>
+              <span class="font-mono text-xs text-slate-500">Team Production</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-white">Lead Programmer — &ldquo;We Got This Bro&rdquo;</h3>
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+              Spearheaded technical architecture, Git repository workflows, core gameplay systems integration, and cross-discipline debugging to ship &ldquo;We Got This Bro&rdquo; with a multi-member development team.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 4: Game Technology Student at PENS -->
+        <div class="relative group">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-500 ring-4 ring-[#070b14] group-hover:bg-cyan-400 transition-colors"></span>
+          <div class="p-6 rounded-2xl bg-[#0d1322]/90 border border-slate-800 hover:border-slate-700 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-slate-800 border border-slate-700 font-mono text-xs text-slate-300">
+                <i class="fa-solid fa-graduation-cap text-cyan-400"></i> Higher Education
+              </span>
+              <span class="font-mono text-xs text-slate-500">Surabaya, Indonesia</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-white">Game Technology Student — Politeknik Elektronika Negeri Surabaya (PENS)</h3>
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+              Pursuing Applied Bachelor studies in Game Technology at PENS—specializing in game engine architecture, computer graphics, artificial intelligence, network programming, and interactive hardware systems.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT & SOCIAL LINKS SECTION ==================== -->
+    <section id="contact" class="py-16 sm:py-24 border-t border-slate-800/70">
+      <div class="rounded-3xl bg-gradient-to-br from-[#0d1527] via-[#0b1221] to-[#09151e] border border-slate-800 p-8 sm:p-12 relative overflow-hidden">
+        <!-- Decorative glow -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-2xl space-y-4 relative z-10">
+          <p class="font-mono text-xs sm:text-sm text-cyan-400">04 // ESTABLISH CONNECTION</p>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">Let&rsquo;s Build Something Responsive.</h2>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+            Looking for a gameplay programmer, combat systems architect, or multiplayer engineer for your studio, game jam, or technical project? Click any handle or email below to copy instantly.
+          </p>
+        </div>
+
+        <!-- One-Click Copy Cards & Direct Socials -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10">
+          <!-- Copy Email -->
+          <button type="button" onclick="copyToClipboard('fritz.abednego.dev@gmail.com', 'Email address')"
+                  class="p-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-700/80 hover:border-cyan-400/60 text-left transition-all group cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <i class="fa-solid fa-envelope text-cyan-400 text-lg"></i>
+              <span class="font-mono text-[11px] text-slate-500 group-hover:text-cyan-400 flex items-center gap-1">
+                <i class="fa-regular fa-copy"></i> Copy
+              </span>
+            </div>
+            <p class="text-xs font-mono text-slate-400">Email</p>
+            <p class="text-sm font-semibold text-white truncate mt-0.5">fritz.abednego.dev@gmail.com</p>
+          </button>
+
+          <!-- GitHub Handle Copy + Link -->
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 hover:border-cyan-400/60 transition-all flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <i class="fa-brands fa-github text-cyan-400 text-lg"></i>
+              <button type="button" onclick="copyToClipboard('IFTxz', 'GitHub handle (@IFTxz)')"
+                      class="font-mono text-[11px] text-slate-500 hover:text-cyan-400 flex items-center gap-1 cursor-pointer">
+                <i class="fa-regular fa-copy"></i> Copy ID
+              </button>
+            </div>
+            <div>
+              <p class="text-xs font-mono text-slate-400">GitHub</p>
+              <a href="https://github.com/IFTxz" target="_blank" rel="noopener noreferrer"
+                 class="text-sm font-semibold text-white hover:text-cyan-400 inline-flex items-center gap-1.5 mt-0.5">
+                <span>github.com/IFTxz</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- itch.io Handle Copy + Link -->
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 hover:border-emerald-400/60 transition-all flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <i class="fa-brands fa-itch-io text-emerald-400 text-lg"></i>
+              <button type="button" onclick="copyToClipboard('IFTx', 'itch.io handle (IFTx)')"
+                      class="font-mono text-[11px] text-slate-500 hover:text-emerald-400 flex items-center gap-1 cursor-pointer">
+                <i class="fa-regular fa-copy"></i> Copy ID
+              </button>
+            </div>
+            <div>
+              <p class="text-xs font-mono text-slate-400">itch.io</p>
+              <a href="https://iftx.itch.io" target="_blank" rel="noopener noreferrer"
+                 class="text-sm font-semibold text-white hover:text-emerald-400 inline-flex items-center gap-1.5 mt-0.5">
+                <span>iftx.itch.io</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Discord / Handle Copy -->
+          <button type="button" onclick="copyToClipboard('iftxz', 'Discord handle (iftxz)')"
+                  class="p-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-700/80 hover:border-indigo-400/60 text-left transition-all group cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <i class="fa-brands fa-discord text-indigo-400 text-lg"></i>
+              <span class="font-mono text-[11px] text-slate-500 group-hover:text-indigo-400 flex items-center gap-1">
+                <i class="fa-regular fa-copy"></i> Copy
+              </span>
+            </div>
+            <p class="text-xs font-mono text-slate-400">Discord</p>
+            <p class="text-sm font-semibold text-white truncate mt-0.5">@iftxz</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-800/80 bg-[#050810] py-8 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+      <p>
+        &copy; <span id="year"></span> Fritz Abednego (<span class="text-slate-300">IFTxz</span>). Built for GitHub Pages.
+      </p>
+      <div class="flex items-center gap-5">
+        <a href="https://github.com/IFTxz" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">GitHub</a>
+        <a href="https://iftx.itch.io" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">itch.io</a>
+        <a href="#hero" class="hover:text-white transition-colors">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== INTERACTIVE PROJECT DETAIL MODAL ==================== -->
+  <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+       class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div id="modal-panel" class="modal-enter w-full max-w-2xl rounded-2xl bg-[#0d1322] border border-slate-700/90 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-slate-900/95 border-b border-slate-800 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span id="modal-badge" class="px-2.5 py-1 rounded-md font-mono text-xs bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+            Unity // C#
+          </span>
+          <span id="modal-category-label" class="font-mono text-xs text-slate-400">Game Dev</span>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Close modal"
+                class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-6 overflow-y-auto space-y-6">
+        <div>
+          <h3 id="modal-title" class="text-2xl font-bold text-white">Project Title</h3>
+          <p id="modal-subtitle" class="font-mono text-xs sm:text-sm text-cyan-400 mt-1">Subtitle</p>
+        </div>
+
+        <p id="modal-description" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Detailed description goes here.
+        </p>
+
+        <!-- Technical Highlights Box -->
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-3">
+          <h4 class="font-mono text-xs uppercase tracking-wider text-cyan-400 flex items-center gap-2">
+            <i class="fa-solid fa-microchip"></i> Technical Architecture &amp; Highlights
+          </h4>
+          <ul id="modal-highlights" class="space-y-2.5 text-sm text-slate-300">
+            <!-- Injected list items -->
+          </ul>
+        </div>
+
+        <!-- Tech Stack Tags -->
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 mb-2.5">Tech Stack</h4>
+          <div id="modal-tags" class="flex flex-wrap gap-2 font-mono text-xs">
+            <!-- Injected tags -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="px-6 py-4 bg-slate-900/90 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <a id="modal-repo-link" href="https://github.com/IFTxz" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs sm:text-sm transition-all">
+          <i class="fa-brands fa-github"></i>
+          <span>Explore on GitHub (@IFTxz)</span>
+        </a>
+        <button id="modal-done-btn" type="button"
+                class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs sm:text-sm transition-colors cursor-pointer">
+          Close [ESC]
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" role="status" aria-live="polite"
+       class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 border border-cyan-500/50 shadow-neon text-sm text-slate-100 font-mono">
+      <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">
+        <i class="fa-solid fa-check"></i>
+      </span>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. Project Dataset
+    const projectsData = [
+      {
+        id: 'project-f',
+        title: 'Project F',
+        subtitle: '2D Fighting Game Combat Architecture',
+        category: 'gamedev',
+        categoryLabel: 'Game Dev // Combat Systems',
+        engineBadge: 'Unity • C#',
+        icon: 'fa-solid fa-fist-raised',
+        accent: 'cyan',
+        summary: 'Modular 2D fighting game combat engine built around deterministic frame windows, input buffering, and ScriptableObject-driven MoveData assets.',
+        description: 'Project F is an extensible 2D fighter combat framework in Unity designed to separate combat tuning from character state logic. Designers can author attacks, frame startup/active/recovery timings, hitstun, and cancel routes purely through ScriptableObject MoveData assets.',
+        highlights: [
+          'Engineered ScriptableObject MoveData containers defining startup, active, and recovery frame counts alongside damage, knockback vectors, and hitstop.',
+          'Implemented an input ring-buffer and priority command parser for responsive special moves and gatling/cancel windows.',
+          'Decoupled hitbox/hurtbox collision detection from Unity physics callbacks to guarantee deterministic frame-by-frame evaluation.',
+          'Built hierarchical fighter state machines handling neutral, blockstun, hitstun, and knockdown recovery states cleanly.'
+        ],
+        tags: ['Unity', 'C#', 'ScriptableObjects', 'Frame Data', 'State Machine', '2D Combat'],
+        repoUrl: 'https://github.com/IFTxz'
+      },
+      {
+        id: 'vyona-dream',
+        title: 'Vyona Dream',
+        subtitle: '3D Action Game Prototype in Godot 4',
+        category: 'gamedev',
+        categoryLabel: 'Game Dev // 3D Action',
+        engineBadge: 'Godot 4 • GDScript',
+        icon: 'fa-solid fa-wand-sparkles',
+        accent: 'emerald',
+        summary: 'Fast-paced 3D action prototype featuring responsive invulnerability-frame (i-frame) dashing, combo chains, and state-driven enemy AI.',
+        description: 'Vyona Dream explores fluid 3D third-person combat feel in Godot 4. The prototype focuses on tight spatial movement, risk-reward dodging with precise invulnerability windows, and reactive enemy behaviors.',
+        highlights: [
+          'Crafted a responsive 3D character controller with directional i-frame dashing, stamina/cooldown management, and buffered light/heavy melee combos.',
+          'Architected modular enemy AI behaviors using state machines for patrol, aggro acquisition, telegraphing attacks, and stagger recovery.',
+          'Integrated animation trees with hitbox activation tracks and camera shake/hit-flash feedback for crisp impact feel.',
+          'Optimized 3D navigation and collision layers in Godot 4 for smooth frame pacing during multi-enemy encounters.'
+        ],
+        tags: ['Godot 4', 'GDScript', '3D Action', 'i-Frame Dash', 'Enemy AI', 'AnimationTree'],
+        repoUrl: 'https://github.com/IFTxz'
+      },
+      {
+        id: 'multiplayer-whack-a-mole',
+        title: 'Multiplayer Whack-a-Mole',
+        subtitle: 'Authoritative Netcode + Node.js/SQLite Backend',
+        category: 'systems',
+        categoryLabel: 'Systems & Tools // Multiplayer',
+        engineBadge: 'Unity NGO • Node.js',
+        icon: 'fa-solid fa-server',
+        accent: 'cyan',
+        summary: 'Real-time competitive multiplayer arcade game combining Unity Netcode for GameObjects with a persistent Node.js/Express & SQLite leaderboard backend.',
+        description: 'A full-stack networked game demonstrating hybrid architecture: real-time authoritative match synchronization via Unity Netcode for GameObjects paired with an external Node.js/Express REST service and SQLite database for player profiles and match history.',
+        highlights: [
+          'Implemented server-authoritative spawn scheduling, hit validation, and score replication using Unity Netcode for GameObjects (NGO) and NetworkVariables.',
+          'Built a lightweight Node.js & Express REST API backed by SQLite to persist player accounts, match telemetry, and global high scores.',
+          'Handled network latency edge cases (simultaneous hit claims on the same target) cleanly on the host/server instance.',
+          'Verified packet flow and payload structure during development using Wireshark.'
+        ],
+        tags: ['Unity', 'Netcode for GameObjects', 'C#', 'Node.js', 'Express', 'SQLite'],
+        repoUrl: 'https://github.com/IFTxz'
+      },
+      {
+        id: 'cpp-console-balatro',
+        title: 'C++ Console Balatro',
+        subtitle: 'OOP Deckbuilder Engine with Observer Jokers',
+        category: 'gamedev',
+        categoryLabel: 'Game Dev // OOP Architecture',
+        engineBadge: 'C++ • OOP Patterns',
+        icon: 'fa-solid fa-clover',
+        accent: 'emerald',
+        summary: 'Terminal-based roguelike poker deckbuilder written in modern C++, featuring polymorphic Joker modifiers powered by the Observer design pattern.',
+        description: 'Inspired by Balatro, this C++ console engine recreates poker hand evaluation, blind progression, shop economy, and synergistic Joker triggers without relying on a visual game engine—emphasizing clean object-oriented design.',
+        highlights: [
+          'Applied the Observer pattern so active Joker cards subscribe to scoring lifecycle events (OnCardScored, OnHandPlayed, OnDiscard) and dynamically mutate Chips and Mult.',
+          'Implemented a complete 5-card poker hand evaluator supporting Straight Flush, Four of a Kind, Full House, Flush, Straight, and tie-breaking ranks.',
+          'Designed encapsulated Deck, Hand, Blind, and Shop classes with RAII memory management and clean console UI rendering.',
+          'Structured extensible modifier interfaces allowing new Joker effects to be added without modifying core scoring loops.'
+        ],
+        tags: ['C++', 'OOP', 'Observer Pattern', 'Game Loop', 'Data Structures'],
+        repoUrl: 'https://github.com/IFTxz'
+      },
+      {
+        id: 'wireless-motion-controller',
+        title: 'Wireless Motion Controller',
+        subtitle: 'ESP8266 + ADXL345 UDP Telemetry for Unity',
+        category: 'systems',
+        categoryLabel: 'Systems & Tools // Hardware + UDP',
+        engineBadge: 'ESP8266 • C# UDP',
+        icon: 'fa-solid fa-satellite-dish',
+        accent: 'cyan',
+        summary: 'Custom wireless tilt-steering hardware controller streaming real-time ADXL345 accelerometer vectors over UDP sockets directly into Unity.',
+        description: 'Bridging embedded hardware and game engines, this project turns an ESP8266 microcontroller and ADXL345 3-axis accelerometer into a low-latency wireless steering wheel/motion controller for Unity games.',
+        highlights: [
+          'Programmed ESP8266 firmware to sample I2C accelerometer data from the ADXL345, apply low-pass smoothing, and broadcast compact UDP datagrams over Wi-Fi.',
+          'Built a multi-threaded C# UDP listener in Unity that parses incoming telemetry without blocking the main rendering thread.',
+          'Mapped pitch/roll tilt angles with configurable deadzones and sensitivity curves to vehicle steering and camera controls.',
+          'Inspected packet intervals and jitter with Wireshark to minimize input latency.'
+        ],
+        tags: ['ESP8266', 'ADXL345', 'UDP Sockets', 'Unity', 'C#', 'Embedded C++', 'Wireshark'],
+        repoUrl: 'https://github.com/IFTxz'
+      }
+    ];
+
+    // 2. Render Project Cards
+    const projectsGrid = document.getElementById('projects-grid');
+
+    function renderProjects(filter = 'all') {
+      const filtered = filter === 'all'
+        ? projectsData
+        : projectsData.filter(p => p.category === filter);
+
+      projectsGrid.innerHTML = filtered.map(project => {
+        const isEmerald = project.accent === 'emerald';
+        const badgeClasses = isEmerald
+          ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+          : 'bg-cyan-500/10 border-cyan-500/30 text-cyan-300';
+        const hoverBorder = isEmerald
+          ? 'hover:border-emerald-400/50'
+          : 'hover:border-cyan-400/50';
+        const iconColor = isEmerald ? 'text-emerald-400' : 'text-cyan-400';
+
+        return `
+          <article class="group rounded-2xl bg-[#0d1322]/95 border border-slate-800 ${hoverBorder} p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:shadow-neon">
+            <div>
+              <!-- Top Row: Icon + Engine Badge -->
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center ${iconColor} group-hover:scale-105 transition-transform">
+                  <i class="${project.icon} text-lg"></i>
+                </div>
+                <span class="px-2.5 py-1 rounded-md border font-mono text-xs ${badgeClasses}">
+                  ${project.engineBadge}
+                </span>
+              </div>
+
+              <!-- Title & Subtitle -->
+              <h3 class="text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">
+                ${project.title}
+              </h3>
+              <p class="font-mono text-xs text-slate-400 mt-1 mb-3">
+                ${project.subtitle}
+              </p>
+
+              <!-- Summary -->
+              <p class="text-sm text-slate-400 leading-relaxed mb-5">
+                ${project.summary}
+              </p>
+            </div>
+
+            <div class="space-y-4 pt-2 border-t border-slate-800/80">
+              <!-- Tags -->
+              <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                ${project.tags.slice(0, 4).map(tag => `
+                  <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">${tag}</span>
+                `).join('')}
+              </div>
+
+              <!-- Open Detail Modal Button -->
+              <button type="button" onclick="openProjectModal('${project.id}')"
+                      class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-cyan-500 text-slate-200 hover:text-slate-950 border border-slate-700/80 hover:border-cyan-400 font-mono text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer">
+                <span>Inspect Architecture</span>
+                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Initial render
+    renderProjects('all');
+
+    // 3. Filter Tabs Logic
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('active', 'bg-cyan-500', 'text-slate-950');
+          b.classList.add('text-slate-400', 'hover:text-white');
+        });
+        btn.classList.add('active', 'bg-cyan-500', 'text-slate-950');
+        btn.classList.remove('text-slate-400', 'hover:text-white');
+
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // 4. Interactive Project Modal Logic
+    const modal = document.getElementById('project-modal');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    const modalDoneBtn = document.getElementById('modal-done-btn');
+
+    function openProjectModal(projectId) {
+      const project = projectsData.find(p => p.id === projectId);
+      if (!project) return;
+
+      document.getElementById('modal-badge').textContent = project.engineBadge;
+      document.getElementById('modal-category-label').textContent = project.categoryLabel;
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-subtitle').textContent = project.subtitle;
+      document.getElementById('modal-description').textContent = project.description;
+      document.getElementById('modal-repo-link').href = project.repoUrl;
+
+      const highlightsEl = document.getElementById('modal-highlights');
+      highlightsEl.innerHTML = project.highlights.map(item => `
+        <li class="flex items-start gap-2.5">
+          <span class="text-cyan-400 font-mono mt-0.5">▹</span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      const tagsEl = document.getElementById('modal-tags');
+      tagsEl.innerHTML = project.tags.map(tag => `
+        <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-cyan-300">${tag}</span>
+      `).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    modalCloseBtn.addEventListener('click', closeProjectModal);
+    modalDoneBtn.addEventListener('click', closeProjectModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeProjectModal();
+      }
+    });
+
+    // 5. Interactive Hero Status Badge Cycler
+    const statuses = [
+      { text: 'STATUS: Open to Game Dev & Systems Roles', dot: 'bg-emerald-400', ping: 'bg-emerald-400' },
+      { text: 'BUILDING: Gameseed 2026 Gameplay Prototype', dot: 'bg-cyan-400', ping: 'bg-cyan-400' },
+      { text: 'DEBUGGING: Frame Windows & UDP Packets', dot: 'bg-amber-400', ping: 'bg-amber-400' }
+    ];
+    let statusIdx = 0;
+    const statusBtn = document.getElementById('status-toggle-btn');
+    const statusText = document.getElementById('status-text');
+    const statusDot = document.getElementById('status-dot');
+    const statusPing = document.getElementById('status-ping');
+
+    statusBtn.addEventListener('click', () => {
+      statusIdx = (statusIdx + 1) % statuses.length;
+      const current = statuses[statusIdx];
+      statusText.textContent = current.text;
+      statusDot.className = `relative inline-flex rounded-full h-2.5 w-2.5 ${current.dot}`;
+      statusPing.className = `animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${current.ping}`;
+    });
+
+    // 6. One-Click Copy to Clipboard with Toast Notification
+    let toastTimeout;
+    function copyToClipboard(text, label) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast(`Copied ${label}: ${text}`);
+      } catch (err) {
+        showToast(`Handle: ${text}`);
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    // 7. Mobile Menu Toggle & Dynamic Year
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
