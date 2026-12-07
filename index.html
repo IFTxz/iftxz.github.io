@@ -147,25 +147,8 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
         <div>
           <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Featured Projects</h2>
-          <p class="text-xs sm:text-sm text-gray-400 mt-1">Selected gameplay systems, multiplayer prototypes, and engine architecture builds.</p>
         </div>
 
-        <!-- Category Filter Tabs -->
-        <div role="tablist" aria-label="Project Categories" class="inline-flex p-1 rounded-lg bg-gray-900 border border-gray-800 self-start sm:self-auto">
-          <button type="button" data-filter="all"
-                  class="filter-btn active px-3 py-1.5 rounded-md text-xs font-mono font-medium bg-cyan-500 text-gray-950 transition-colors cursor-pointer">
-            All (5)
-          </button>
-          <button type="button" data-filter="gamedev"
-                  class="filter-btn px-3 py-1.5 rounded-md text-xs font-mono font-medium text-gray-400 hover:text-white transition-colors cursor-pointer">
-            Game Dev
-          </button>
-          <button type="button" data-filter="systems"
-                  class="filter-btn px-3 py-1.5 rounded-md text-xs font-mono font-medium text-gray-400 hover:text-white transition-colors cursor-pointer">
-            Systems &amp; Tools
-          </button>
-        </div>
-      </div>
 
       <!-- 2-Column Project Cards Grid -->
       <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -192,7 +175,6 @@
                 <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Combat Systems</span>
                 <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Frame Data &amp; Hitboxes</span>
                 <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">State Machines</span>
-                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Enemy AI</span>
               </div>
             </div>
 
@@ -201,12 +183,7 @@
               <h3 class="font-mono text-xs uppercase tracking-wider text-cyan-400 mb-2.5">Engines &amp; Languages</h3>
               <div class="flex flex-wrap gap-1.5 font-mono text-xs">
                 <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Unity</span>
-                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Godot 4</span>
                 <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">C#</span>
-                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">C++</span>
-                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">GDScript</span>
-                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Node.js / Express</span>
-                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Python</span>
               </div>
             </div>
 
@@ -215,13 +192,9 @@
               <h3 class="font-mono text-xs uppercase tracking-wider text-cyan-400 mb-2.5">Networking &amp; Diagnostics</h3>
               <div class="flex flex-wrap gap-1.5 font-mono text-xs">
                 <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Netcode for GameObjects</span>
-                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">FishNet</span>
                 <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">UDP Sockets</span>
                 <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">REST &amp; SQLite</span>
                 <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Git &amp; GitHub</span>
-                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Wireshark</span>
-                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Blender</span>
-                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">ESP8266</span>
               </div>
             </div>
           </div>
@@ -235,22 +208,8 @@
           </div>
 
           <div class="relative pl-5 border-l border-gray-800 space-y-6">
-            <!-- Item 1: Lead Programmer -->
-            <div class="relative">
-              <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-cyan-400 ring-4 ring-[#090d16]"></span>
-              <div class="p-4 rounded-xl bg-[#111827]/80 border border-gray-800">
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <span class="font-mono text-xs text-cyan-400">Technical Leadership</span>
-                  <span class="font-mono text-xs text-gray-500">Team Production</span>
-                </div>
-                <h3 class="text-base font-bold text-white">Lead Programmer — &ldquo;We Got This Bro&rdquo;</h3>
-                <p class="text-xs sm:text-sm text-gray-400 mt-1.5 leading-relaxed">
-                  Spearheaded technical architecture, Git repository workflows, core gameplay systems integration, and cross-discipline debugging to ship &ldquo;We Got This Bro&rdquo; with a multi-member development team.
-                </p>
-              </div>
-            </div>
 
-            <!-- Item 2: PENS -->
+            <!-- Item 1: PENS -->
             <div class="relative">
               <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-gray-500 ring-4 ring-[#090d16]"></span>
               <div class="p-4 rounded-xl bg-[#111827]/80 border border-gray-800">
@@ -260,7 +219,23 @@
                 </div>
                 <h3 class="text-base font-bold text-white">Game Technology Student — Politeknik Elektronika Negeri Surabaya (PENS)</h3>
                 <p class="text-xs sm:text-sm text-gray-400 mt-1.5 leading-relaxed">
-                  Pursuing Applied Bachelor studies in Game Technology at PENS—specializing in game engine architecture, computer graphics, artificial intelligence, network programming, and interactive hardware systems.
+                  Pursuing Applied Bachelor studies in Game Technology at PENS—specializing in game engine architecture, computer graphics, artificial intelligence, network programming.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+              <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-gray-500 ring-4 ring-[#090d16]"></span>
+              <div class="p-4 rounded-xl bg-[#111827]/80 border border-gray-800">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-mono text-xs text-gray-400">Previous Education</span>
+                  <span class="font-mono text-xs text-gray-500">Sidoarjo, Indonesia</span>
+                </div>
+                <h3 class="text-base font-bold text-white">Software Engineering Student — SMK Antartika 2 Sidoarjo</h3>
+                <p class="text-xs sm:text-sm text-gray-400 mt-1.5 leading-relaxed">
+                  I graduated with a background in Software Engineering, where I developed skills in programming, software development, database management, and problem-solving.
                 </p>
               </div>
             </div>
