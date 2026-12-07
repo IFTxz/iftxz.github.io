@@ -147,9 +147,9 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
         <div>
           <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Featured Projects</h2>
+          <p class="text-xs sm:text-sm text-gray-400 mt-1">Click any project to view gameplay highlights, contributions, and playable links.</p>
         </div>
       </div>
-
 
       <!-- 2-Column Project Cards Grid -->
       <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -176,6 +176,7 @@
                 <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Combat Systems</span>
                 <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Frame Data &amp; Hitboxes</span>
                 <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">State Machines</span>
+                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Enemy AI</span>
               </div>
             </div>
 
@@ -184,7 +185,12 @@
               <h3 class="font-mono text-xs uppercase tracking-wider text-cyan-400 mb-2.5">Engines &amp; Languages</h3>
               <div class="flex flex-wrap gap-1.5 font-mono text-xs">
                 <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Unity</span>
+                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Godot 4</span>
                 <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">C#</span>
+                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">C++</span>
+                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">GDScript</span>
+                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Node.js / Express</span>
+                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Python</span>
               </div>
             </div>
 
@@ -193,15 +199,18 @@
               <h3 class="font-mono text-xs uppercase tracking-wider text-cyan-400 mb-2.5">Networking &amp; Diagnostics</h3>
               <div class="flex flex-wrap gap-1.5 font-mono text-xs">
                 <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Netcode for GameObjects</span>
+                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">FishNet</span>
                 <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">UDP Sockets</span>
                 <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">REST &amp; SQLite</span>
                 <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Git &amp; GitHub</span>
+                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Wireshark</span>
+                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">Blender</span>
+                <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-gray-200">ESP8266</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Right Column: Experience & Education Timeline (6 cols) -->
         <!-- Right Column: Experience & Education Timeline (6 cols) -->
         <div class="lg:col-span-6 space-y-6">
           <div>
@@ -269,62 +278,19 @@
 
         <!-- GitHub -->
         <div class="p-4 rounded-xl bg-[#111827] border border-gray-800 hover:border-cyan-500/40 transition-colors flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="inline-flex items-center gap-2 text-xs font-mono text-gray-400">
-              <i class="fa-brands fa-github text-cyan-400"></i> GitHub
-            </span>
-            <button type="button" onclick="copyToClipboard('IFTxz', 'GitHub handle (@IFTxz)')"
-                    class="font-mono text-[11px] text-gray-500 hover:text-cyan-400 cursor-pointer">
-              <i class="fa-regular fa-copy"></i> Copy ID
-            </button>
-          </div>
-          <a href="https://github.com/IFTxz" target="_blank" rel="noopener noreferrer"
-             class="text-sm font-medium text-white hover:text-cyan-400 inline-flex items-center gap-1.5">
-            <span>github.com/IFTxz</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-gray-500"></i>
-          </a>
-        </div>
-
-        <!-- Discord -->
-        <button type="button" onclick="copyToClipboard('iftxz', 'Discord handle (iftxz)')"
-                class="p-4 rounded-xl bg-[#111827] hover:bg-gray-800/90 border border-gray-800 hover:border-cyan-500/40 text-left transition-colors group cursor-pointer">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="inline-flex items-center gap-2 text-xs font-mono text-gray-400">
-              <i class="fa-brands fa-discord text-indigo-400"></i> Discord
-            </span>
-            <span class="font-mono text-[11px] text-gray-500 group-hover:text-cyan-400">
-              <i class="fa-regular fa-copy"></i> Copy
-            </span>
-          </div>
-          <p class="text-sm font-medium text-white truncate">@iftxz</p>
-        </button>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="border-t border-gray-800/80 py-6 mt-6">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-gray-500">
-      <p>&copy; <span id="year"></span> Fritz Abednego (<span class="text-gray-300">IFTxz</span>)</p>
-      <div class="flex items-center gap-5">
-        <a href="https://github.com/IFTxz" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">GitHub</a>
-        <a href="#hero" class="hover:text-white transition-colors">Top &uarr;</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+  <!-- ==================== PROJECT DETAIL MODAL (STEAM-STYLE) ==================== -->
   <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
-       class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div id="modal-panel" class="modal-enter w-full max-w-2xl rounded-2xl bg-[#111827] border border-gray-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+       class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm">
+    <div id="modal-panel" class="modal-enter w-full max-w-3xl rounded-2xl bg-[#111827] border border-gray-800 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
       <!-- Modal Header -->
-      <div class="px-6 py-4 bg-gray-900 border-b border-gray-800 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
+      <div class="px-5 py-3.5 bg-gray-900 border-b border-gray-800 flex items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
           <span id="modal-badge" class="px-2.5 py-0.5 rounded-md font-mono text-xs bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
             Unity &bull; C#
           </span>
-          <span id="modal-category-label" class="font-mono text-xs text-gray-400">Game Dev</span>
+          <span id="modal-status-badge" class="hidden px-2.5 py-0.5 rounded-md font-mono text-xs bg-amber-500/10 text-amber-300 border border-amber-500/30">
+            Prototype
+          </span>
         </div>
         <button id="modal-close-btn" type="button" aria-label="Close modal"
                 class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
@@ -333,44 +299,87 @@
       </div>
 
       <!-- Modal Scrollable Content -->
-      <div class="p-6 overflow-y-auto space-y-5">
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+        <!-- Title & Genres -->
         <div>
           <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-white">Project Title</h3>
-          <p id="modal-subtitle" class="font-mono text-xs sm:text-sm text-cyan-400 mt-1">Subtitle</p>
+          <div id="modal-genres" class="flex flex-wrap gap-1.5 mt-2">
+            <!-- Injected genre pills -->
+          </div>
         </div>
 
-        <p id="modal-description" class="text-sm text-gray-300 leading-relaxed">
-          Detailed description goes here.
-        </p>
+        <!-- Steam-Style Highlight Gallery (Main Stage + Thumbnail Lineup) -->
+        <div class="space-y-2.5">
+          <div class="relative aspect-video w-full rounded-xl bg-[#090d16] border border-gray-800 overflow-hidden flex items-center justify-center group">
+            <img id="modal-main-img"
+                 src=""
+                 alt="Gameplay highlight"
+                 onerror="this.style.display='none'; document.getElementById('modal-main-fallback').style.display='flex';"
+                 class="w-full h-full object-cover" />
+            <div id="modal-main-fallback" style="display:none;" class="w-full h-full flex-col items-center justify-center gap-2 text-gray-500 p-4 text-center select-none">
+              <i id="modal-fallback-icon" class="fa-solid fa-gamepad text-4xl text-cyan-400/70"></i>
+              <span id="modal-fallback-path" class="font-mono text-xs text-gray-400">images/preview.png</span>
+              <span class="text-[11px] text-gray-600">Upload screenshot or GIF to this path in your repo</span>
+            </div>
 
-        <!-- Technical Highlights Box -->
+            <!-- Prev / Next Gallery Arrows -->
+            <button id="gallery-prev-btn" type="button" aria-label="Previous media"
+                    class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg bg-gray-950/80 hover:bg-cyan-500 text-gray-200 hover:text-gray-950 border border-gray-800 flex items-center justify-center transition-colors cursor-pointer">
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button id="gallery-next-btn" type="button" aria-label="Next media"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg bg-gray-950/80 hover:bg-cyan-500 text-gray-200 hover:text-gray-950 border border-gray-800 flex items-center justify-center transition-colors cursor-pointer">
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+
+            <!-- Media Counter / Type Pill -->
+            <span id="modal-media-caption" class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-gray-950/85 backdrop-blur-sm border border-gray-800 font-mono text-[11px] text-gray-300">
+              1 / 3
+            </span>
+          </div>
+
+          <!-- Thumbnail Strip -->
+          <div id="modal-thumbs" class="flex gap-2.5 overflow-x-auto pb-1">
+            <!-- Injected thumbnails -->
+          </div>
+        </div>
+
+        <!-- Game Description -->
+        <div class="space-y-1.5">
+          <h4 class="font-mono text-xs uppercase tracking-wider text-gray-400">About the Game</h4>
+          <p id="modal-description" class="text-sm text-gray-300 leading-relaxed">
+            Detailed game description goes here.
+          </p>
+        </div>
+
+        <!-- What I Did Box -->
         <div class="p-4 rounded-xl bg-[#090d16] border border-gray-800 space-y-2.5">
-          <h4 class="font-mono text-xs uppercase tracking-wider text-cyan-400">
-            Technical Architecture &amp; Highlights
+          <h4 class="font-mono text-xs uppercase tracking-wider text-cyan-400 flex items-center gap-2">
+            <i class="fa-solid fa-code"></i>
+            <span>What I Did in This Project</span>
           </h4>
           <ul id="modal-highlights" class="space-y-2 text-xs sm:text-sm text-gray-300">
             <!-- Injected list items -->
           </ul>
         </div>
-
-        <!-- Tech Stack Tags -->
-        <div>
-          <h4 class="font-mono text-xs uppercase tracking-wider text-gray-500 mb-2">Tech Stack</h4>
-          <div id="modal-tags" class="flex flex-wrap gap-1.5 font-mono text-xs">
-            <!-- Injected tags -->
-          </div>
-        </div>
       </div>
 
       <!-- Modal Footer Actions -->
-      <div class="px-6 py-3.5 bg-gray-900 border-t border-gray-800 flex flex-wrap items-center justify-between gap-3">
-        <a id="modal-repo-link" href="https://github.com/IFTxz" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-gray-950 font-semibold text-xs sm:text-sm transition-colors">
-          <i class="fa-brands fa-github"></i>
-          <span>Explore on GitHub (@IFTxz)</span>
-        </a>
+      <div class="px-5 py-3.5 bg-gray-900 border-t border-gray-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a id="modal-itch-link" href="https://iftx.itch.io" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-rose-500 hover:bg-rose-400 text-white font-semibold text-xs sm:text-sm transition-colors">
+            <i class="fa-brands fa-itch-io"></i>
+            <span>Play on itch.io</span>
+          </a>
+          <a id="modal-repo-link" href="https://github.com/IFTxz" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-200 font-medium text-xs sm:text-sm transition-colors">
+            <i class="fa-brands fa-github text-cyan-400"></i>
+            <span>GitHub</span>
+          </a>
+        </div>
         <button id="modal-done-btn" type="button"
-                class="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 font-mono text-xs transition-colors cursor-pointer">
+                class="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 font-mono text-xs transition-colors cursor-pointer">
           Close [ESC]
         </button>
       </div>
@@ -388,213 +397,285 @@
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // 1. Project Dataset (add screenshots to images/<id>.png anytime!)
+    // 1. Project Dataset (add images & GIFs to images/ folder anytime!)
     const projectsData = [
       {
         id: 'project-f',
         title: 'Project F',
-        subtitle: '2D Fighting Game Combat Architecture',
-        category: 'gamedev',
-        categoryLabel: 'Game Dev // Combat Systems',
+        genres: ['Fighting Game', '2D'],
+        status: 'Prototype',
         engineBadge: 'Unity • C#',
         icon: 'fa-solid fa-fist-raised',
-        image: 'images/project-f.png',
-        summary: 'Modular 2D fighting game combat engine built around deterministic frame windows, input buffering, and ScriptableObject-driven MoveData assets.',
-        description: 'Project F is an extensible 2D fighter combat framework in Unity designed to separate combat tuning from character state logic. Designers can author attacks, frame startup/active/recovery timings, hitstun, and cancel routes purely through ScriptableObject MoveData assets.',
-        highlights: [
-          'Engineered ScriptableObject MoveData containers defining startup, active, and recovery frame counts alongside damage, knockback vectors, and hitstop.',
-          'Implemented an input ring-buffer and priority command parser for responsive special moves and gatling/cancel windows.',
-          'Decoupled hitbox/hurtbox collision detection from Unity physics callbacks to guarantee deterministic frame-by-frame evaluation.',
-          'Built hierarchical fighter state machines handling neutral, blockstun, hitstun, and knockdown recovery states cleanly.'
+        coverImage: 'images/project-f.png',
+        gallery: [
+          { src: 'images/project-f.png', label: 'Combat Showcase' },
+          { src: 'images/project-f-hitbox.gif', label: 'Window Hitbox Editor (GIF)' },
+          { src: 'images/project-f-combo.gif', label: 'Combo & Frame Data (GIF)' }
         ],
-        tags: ['Unity', 'C#', 'ScriptableObjects', 'Frame Data', 'State Machine', '2D Combat'],
+        description: 'Fast-paced 2D anime fighting game prototype featuring expressive character combos, aerial cancels, hitstop feedback, and frame-driven combat mechanics.',
+        whatIDid: [
+          'Built the core 2D combat system including character state machines, input buffering, cancel windows, and frame-accurate attack execution.',
+          'Developed a custom Unity Editor Window Hitbox Editor allowing visual creation, resizing, and frame-by-frame tuning of hitboxes and hurtboxes directly on character animations.',
+          'Structured ScriptableObject move data so startup, active, and recovery frames can be iterated quickly without touching gameplay code.'
+        ],
+        itchUrl: null,
         repoUrl: 'https://github.com/IFTxz'
       },
       {
-        id: 'vyona-dream',
-        title: 'Vyona Dream',
-        subtitle: '3D Action Game Prototype in Godot 4',
-        category: 'gamedev',
-        categoryLabel: 'Game Dev // 3D Action',
-        engineBadge: 'Godot 4 • GDScript',
-        icon: 'fa-solid fa-wand-sparkles',
-        image: 'images/vyona-dream.png',
-        summary: 'Fast-paced 3D action prototype featuring responsive invulnerability-frame (i-frame) dashing, combo chains, and state-driven enemy AI.',
-        description: 'Vyona Dream explores fluid 3D third-person combat feel in Godot 4. The prototype focuses on tight spatial movement, risk-reward dodging with precise invulnerability windows, and reactive enemy behaviors.',
-        highlights: [
-          'Crafted a responsive 3D character controller with directional i-frame dashing, stamina/cooldown management, and buffered light/heavy melee combos.',
-          'Architected modular enemy AI behaviors using state machines for patrol, aggro acquisition, telegraphing attacks, and stagger recovery.',
-          'Integrated animation trees with hitbox activation tracks and camera shake/hit-flash feedback for crisp impact feel.',
-          'Optimized 3D navigation and collision layers in Godot 4 for smooth frame pacing during multi-enemy encounters.'
+        id: 'ngotok-3d',
+        title: 'Ngotok 3D',
+        genres: ['Strategy', 'Action'],
+        status: null,
+        engineBadge: 'Unity • 3D',
+        icon: 'fa-solid fa-ship',
+        coverImage: 'images/ngotok-3d.png',
+        gallery: [
+          { src: 'images/ngotok-3d.png', label: 'Arena Overview' },
+          { src: 'images/ngotok-3d-gameplay.gif', label: 'Otok-Otok Battle Gameplay (GIF)' },
+          { src: 'images/ngotok-3d-items.png', label: 'Mystery Box Items' }
         ],
-        tags: ['Godot 4', 'GDScript', '3D Action', 'i-Frame Dash', 'Enemy AI', 'AnimationTree'],
+        description: 'Third-person arcade battle royale game where you drive an otok-otok ship trying to outlive other ships. Drive with various named otok-otok ships and attack through various items from the good ol\' mystery box.',
+        whatIDid: [
+          'Engineered the ship HP (hull integrity) system handling incoming item damage, collision impacts, and ship elimination states.',
+          'Implemented the oil/fuel resource system governing ship movement, boost consumption, and tactical fuel management across the arena.'
+        ],
+        itchUrl: 'https://iftx.itch.io',
         repoUrl: 'https://github.com/IFTxz'
       },
       {
-        id: 'multiplayer-whack-a-mole',
-        title: 'Multiplayer Whack-a-Mole',
-        subtitle: 'Authoritative Netcode + Node.js/SQLite Backend',
-        category: 'systems',
-        categoryLabel: 'Systems & Tools // Multiplayer',
-        engineBadge: 'Unity NGO • Node.js',
-        icon: 'fa-solid fa-server',
-        image: 'images/multiplayer-whack-a-mole.png',
-        summary: 'Real-time competitive multiplayer arcade game combining Unity Netcode for GameObjects with a persistent Node.js/Express & SQLite leaderboard backend.',
-        description: 'A full-stack networked game demonstrating hybrid architecture: real-time authoritative match synchronization via Unity Netcode for GameObjects paired with an external Node.js/Express REST service and SQLite database for player profiles and match history.',
-        highlights: [
-          'Implemented server-authoritative spawn scheduling, hit validation, and score replication using Unity Netcode for GameObjects (NGO) and NetworkVariables.',
-          'Built a lightweight Node.js & Express REST API backed by SQLite to persist player accounts, match telemetry, and global high scores.',
-          'Handled network latency edge cases (simultaneous hit claims on the same target) cleanly on the host/server instance.',
-          'Verified packet flow and payload structure during development using Wireshark.'
+        id: 'we-got-this-bro',
+        title: 'We Got This Bro',
+        genres: ['Action', 'Co-op', 'Local'],
+        status: null,
+        engineBadge: 'Unity • Local Co-op',
+        icon: 'fa-solid fa-gamepad',
+        coverImage: 'images/we-got-this-bro.png',
+        gallery: [
+          { src: 'images/we-got-this-bro.png', label: 'Co-op Chase' },
+          { src: 'images/we-got-this-bro-coop.gif', label: 'Local Teamwork Gameplay (GIF)' },
+          { src: 'images/we-got-this-bro-escape.png', label: 'Escape Route' }
         ],
-        tags: ['Unity', 'Netcode for GameObjects', 'C#', 'Node.js', 'Express', 'SQLite'],
+        description: 'Local co-op game where you and your partner are being chased—coordinate, communicate, and use teamwork to escape and lose your pursuers.',
+        whatIDid: [
+          'Architected the local co-op multiplayer system supporting simultaneous multi-player play on one screen.',
+          'Implemented seamless input device binding so players can play together using controllers/gamepads alongside keyboard controls.'
+        ],
+        itchUrl: 'https://iftx.itch.io',
         repoUrl: 'https://github.com/IFTxz'
       },
       {
-        id: 'cpp-console-balatro',
-        title: 'C++ Console Balatro',
-        subtitle: 'OOP Deckbuilder Engine with Observer Jokers',
-        category: 'gamedev',
-        categoryLabel: 'Game Dev // OOP Architecture',
-        engineBadge: 'C++ • OOP Patterns',
-        icon: 'fa-solid fa-clover',
-        image: 'images/cpp-console-balatro.png',
-        summary: 'Terminal-based roguelike poker deckbuilder written in modern C++, featuring polymorphic Joker modifiers powered by the Observer design pattern.',
-        description: 'Inspired by Balatro, this C++ console engine recreates poker hand evaluation, blind progression, shop economy, and synergistic Joker triggers without relying on a visual game engine—emphasizing clean object-oriented design.',
-        highlights: [
-          'Applied the Observer pattern so active Joker cards subscribe to scoring lifecycle events (OnCardScored, OnHandPlayed, OnDiscard) and dynamically mutate Chips and Mult.',
-          'Implemented a complete 5-card poker hand evaluator supporting Straight Flush, Four of a Kind, Full House, Flush, Straight, and tie-breaking ranks.',
-          'Designed encapsulated Deck, Hand, Blind, and Shop classes with RAII memory management and clean console UI rendering.',
-          'Structured extensible modifier interfaces allowing new Joker effects to be added without modifying core scoring loops.'
+        id: 'whack-and-wreck',
+        title: 'Whack and Wreck',
+        genres: ['Multiplayer'],
+        status: null,
+        engineBadge: 'Unity • NGO',
+        icon: 'fa-solid fa-hammer',
+        coverImage: 'images/whack-and-wreck.png',
+        gallery: [
+          { src: 'images/whack-and-wreck.png', label: 'Multiplayer Arena' },
+          { src: 'images/whack-and-wreck-match.gif', label: 'Live Head-to-Head Match (GIF)' }
         ],
-        tags: ['C++', 'OOP', 'Observer Pattern', 'Game Loop', 'Data Structures'],
+        description: 'Competitive multiplayer arcade game where you compete head-to-head against your opponent to see who can hit more moles before time runs out.',
+        whatIDid: [
+          'Built the core gameplay loop including mole spawn timing, hit registration, combo/score tracking, and round win conditions.',
+          'Implemented real-time online multiplayer synchronization using Unity Netcode for GameObjects (NGO) so mole states and scores stay synced between opponents.'
+        ],
+        itchUrl: null,
         repoUrl: 'https://github.com/IFTxz'
       },
       {
-        id: 'wireless-motion-controller',
-        title: 'Wireless Motion Controller',
-        subtitle: 'ESP8266 + ADXL345 UDP Telemetry for Unity',
-        category: 'systems',
-        categoryLabel: 'Systems & Tools // Hardware + UDP',
-        engineBadge: 'ESP8266 • C# UDP',
-        icon: 'fa-solid fa-satellite-dish',
-        image: 'images/wireless-motion-controller.png',
-        summary: 'Custom wireless tilt-steering hardware controller streaming real-time ADXL345 accelerometer vectors over UDP sockets directly into Unity.',
-        description: 'Bridging embedded hardware and game engines, this project turns an ESP8266 microcontroller and ADXL345 3-axis accelerometer into a low-latency wireless steering wheel/motion controller for Unity games.',
-        highlights: [
-          'Programmed ESP8266 firmware to sample I2C accelerometer data from the ADXL345, apply low-pass smoothing, and broadcast compact UDP datagrams over Wi-Fi.',
-          'Built a multi-threaded C# UDP listener in Unity that parses incoming telemetry without blocking the main rendering thread.',
-          'Mapped pitch/roll tilt angles with configurable deadzones and sensitivity curves to vehicle steering and camera controls.',
-          'Inspected packet intervals and jitter with Wireshark to minimize input latency.'
+        id: 'witch-potion',
+        title: 'Witch Potion',
+        genres: ['Casual'],
+        status: null,
+        engineBadge: 'Unity • C#',
+        icon: 'fa-solid fa-flask',
+        coverImage: 'images/witch-potion.png',
+        gallery: [
+          { src: 'images/witch-potion.png', label: 'Potion Workshop' },
+          { src: 'images/witch-potion-brew.gif', label: 'Cauldron Brewing & Recipe Book (GIF)' }
         ],
-        tags: ['ESP8266', 'ADXL345', 'UDP Sockets', 'Unity', 'C#', 'Embedded C++', 'Wireshark'],
+        description: 'Play as a witch brewing magical concoctions in your workshop—gather ingredients and combine them carefully to craft the right potions.',
+        whatIDid: [
+          'Designed and implemented the potion recipe crafting system that evaluates ingredient combinations to determine brewing outcomes.',
+          'Created the interactive potion list and recipe book system so players can browse discovered formulas and required ingredients.'
+        ],
+        itchUrl: null,
         repoUrl: 'https://github.com/IFTxz'
       }
     ];
 
-    // 2. Render Project Cards with Automatic Image Fallback
+    // 2. Render Front Project Cards (Cover Image + Title + Genre Badges)
     const projectsGrid = document.getElementById('projects-grid');
 
-    function renderProjects(filter = 'all') {
-      const filtered = filter === 'all'
-        ? projectsData
-        : projectsData.filter(p => p.category === filter);
-
-      projectsGrid.innerHTML = filtered.map(project => `
-        <article class="group rounded-2xl bg-[#111827] border border-gray-800 hover:border-cyan-500/50 overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5">
-          <div>
-            <!-- Screenshot / Preview Slot (automatically falls back to clean icon banner if image file is not yet uploaded) -->
-            <div class="relative h-44 w-full bg-[#0b101b] border-b border-gray-800 overflow-hidden flex items-center justify-center">
-              <img src="${project.image}"
-                   alt="${project.title} preview"
-                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-              <div style="display:none;" class="w-full h-full flex-col items-center justify-center gap-2 text-gray-600 select-none">
-                <i class="${project.icon} text-3xl text-cyan-400/70"></i>
-                <span class="font-mono text-[11px] text-gray-500">${project.image}</span>
-              </div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-gray-950/85 backdrop-blur-sm border border-gray-800 font-mono text-[11px] text-cyan-400">
-                ${project.engineBadge}
-              </span>
+    function renderProjects() {
+      projectsGrid.innerHTML = projectsData.map(project => `
+        <article onclick="openProjectModal('${project.id}')"
+                 role="button"
+                 tabindex="0"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('${project.id}');}"
+                 class="group rounded-2xl bg-[#111827] border border-gray-800 hover:border-cyan-500/60 overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1 cursor-pointer focus:outline-none focus:border-cyan-400">
+          <!-- Cover Image with Automatic Fallback -->
+          <div class="relative aspect-video w-full bg-[#0b101b] border-b border-gray-800 overflow-hidden flex items-center justify-center">
+            <img src="${project.coverImage}"
+                 alt="${project.title}"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <div style="display:none;" class="w-full h-full flex-col items-center justify-center gap-2 text-gray-600 select-none">
+              <i class="${project.icon} text-3xl text-cyan-400/75"></i>
+              <span class="font-mono text-[11px] text-gray-500">${project.coverImage}</span>
             </div>
 
-            <!-- Card Body -->
-            <div class="p-5 sm:p-6">
+            ${project.status ? `
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-amber-500/15 backdrop-blur-sm border border-amber-500/40 font-mono text-[11px] text-amber-300">
+                ${project.status}
+              </span>
+            ` : ''}
+
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-gray-950/85 backdrop-blur-sm border border-gray-800 font-mono text-[11px] text-cyan-400">
+              ${project.engineBadge}
+            </span>
+          </div>
+
+          <!-- Card Footer: Title + Genre Tags -->
+          <div class="p-4 sm:p-5 flex items-center justify-between gap-3">
+            <div class="space-y-2">
               <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">
                 ${project.title}
               </h3>
-              <p class="font-mono text-xs text-gray-400 mt-0.5 mb-3">
-                ${project.subtitle}
-              </p>
-              <p class="text-sm text-gray-400 leading-relaxed">
-                ${project.summary}
-              </p>
-            </div>
-          </div>
-
-          <!-- Card Footer: Tags & Inspect Button -->
-          <div class="px-5 pb-5 sm:px-6 sm:pb-6 pt-3 border-t border-gray-800/80 space-y-4">
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
-              ${project.tags.slice(0, 4).map(tag => `
-                <span class="px-2 py-0.5 rounded bg-gray-900 text-gray-300 border border-gray-800">${tag}</span>
-              `).join('')}
+              <div class="flex flex-wrap gap-1.5">
+                ${project.genres.map(genre => `
+                  <span class="px-2.5 py-0.5 rounded-md bg-gray-900 border border-gray-800 font-mono text-[11px] text-gray-300">
+                    ${genre}
+                  </span>
+                `).join('')}
+              </div>
             </div>
 
-            <button type="button" onclick="openProjectModal('${project.id}')"
-                    class="w-full py-2 px-4 rounded-lg bg-gray-900 hover:bg-cyan-500 text-gray-200 hover:text-gray-950 border border-gray-800 hover:border-cyan-400 font-mono text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer">
-              <span>Inspect Architecture</span>
-              <i class="fa-solid fa-arrow-right text-[11px]"></i>
-            </button>
+            <span class="w-9 h-9 shrink-0 rounded-xl bg-gray-900 group-hover:bg-cyan-500 text-gray-400 group-hover:text-gray-950 border border-gray-800 group-hover:border-cyan-400 flex items-center justify-center transition-colors">
+              <i class="fa-solid fa-expand text-xs"></i>
+            </span>
           </div>
         </article>
       `).join('');
     }
 
-    renderProjects('all');
+    renderProjects();
 
-    // 3. Filter Tabs Logic
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => {
-          b.classList.remove('active', 'bg-cyan-500', 'text-gray-950');
-          b.classList.add('text-gray-400', 'hover:text-white');
-        });
-        btn.classList.add('active', 'bg-cyan-500', 'text-gray-950');
-        btn.classList.remove('text-gray-400', 'hover:text-white');
-
-        renderProjects(btn.dataset.filter);
-      });
-    });
-
-    // 4. Interactive Project Modal Logic
+    // 3. Steam-Style Project Modal & Media Gallery Logic
     const modal = document.getElementById('project-modal');
     const modalCloseBtn = document.getElementById('modal-close-btn');
     const modalDoneBtn = document.getElementById('modal-done-btn');
+    const galleryPrevBtn = document.getElementById('gallery-prev-btn');
+    const galleryNextBtn = document.getElementById('gallery-next-btn');
+
+    let activeProject = null;
+    let activeMediaIndex = 0;
+
+    function selectGallerySlide(index) {
+      if (!activeProject || !activeProject.gallery.length) return;
+      const total = activeProject.gallery.length;
+      activeMediaIndex = (index + total) % total;
+      const currentItem = activeProject.gallery[activeMediaIndex];
+
+      const mainImg = document.getElementById('modal-main-img');
+      const fallbackBox = document.getElementById('modal-main-fallback');
+
+      // Reset visibility before loading new src
+      fallbackBox.style.display = 'none';
+      mainImg.style.display = 'block';
+      mainImg.src = currentItem.src;
+      mainImg.alt = `${activeProject.title} - ${currentItem.label}`;
+
+      document.getElementById('modal-fallback-icon').className = `${activeProject.icon} text-4xl text-cyan-400/75`;
+      document.getElementById('modal-fallback-path').textContent = currentItem.src;
+      document.getElementById('modal-media-caption').textContent = `${currentItem.label} (${activeMediaIndex + 1}/${total})`;
+
+      // Update active thumbnail border
+      document.querySelectorAll('.modal-thumb-btn').forEach((btn, idx) => {
+        if (idx === activeMediaIndex) {
+          btn.classList.add('border-cyan-400', 'ring-2', 'ring-cyan-400/40');
+          btn.classList.remove('border-gray-800', 'opacity-65');
+        } else {
+          btn.classList.remove('border-cyan-400', 'ring-2', 'ring-cyan-400/40');
+          btn.classList.add('border-gray-800', 'opacity-65');
+        }
+      });
+    }
 
     function openProjectModal(projectId) {
       const project = projectsData.find(p => p.id === projectId);
       if (!project) return;
 
-      document.getElementById('modal-badge').textContent = project.engineBadge;
-      document.getElementById('modal-category-label').textContent = project.categoryLabel;
-      document.getElementById('modal-title').textContent = project.title;
-      document.getElementById('modal-subtitle').textContent = project.subtitle;
-      document.getElementById('modal-description').textContent = project.description;
-      document.getElementById('modal-repo-link').href = project.repoUrl;
+      activeProject = project;
+      activeMediaIndex = 0;
 
-      const highlightsEl = document.getElementById('modal-highlights');
-      highlightsEl.innerHTML = project.highlights.map(item => `
+      document.getElementById('modal-badge').textContent = project.engineBadge;
+
+      const statusBadge = document.getElementById('modal-status-badge');
+      if (project.status) {
+        statusBadge.textContent = project.status;
+        statusBadge.classList.remove('hidden');
+      } else {
+        statusBadge.classList.add('hidden');
+      }
+
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-description').textContent = project.description;
+
+      // Genres
+      document.getElementById('modal-genres').innerHTML = project.genres.map(g => `
+        <span class="px-2.5 py-0.5 rounded-md bg-gray-900 border border-gray-800 font-mono text-xs text-cyan-300">${g}</span>
+      `).join('');
+
+      // What I Did list
+      document.getElementById('modal-highlights').innerHTML = project.whatIDid.map(item => `
         <li class="flex items-start gap-2.5">
           <span class="text-cyan-400 font-mono mt-0.5">&rsaquo;</span>
           <span>${item}</span>
         </li>
       `).join('');
 
-      const tagsEl = document.getElementById('modal-tags');
-      tagsEl.innerHTML = project.tags.map(tag => `
-        <span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-cyan-300">${tag}</span>
-      `).join('');
+      // Build Thumbnail Strip
+      const thumbsEl = document.getElementById('modal-thumbs');
+      thumbsEl.innerHTML = project.gallery.map((media, idx) => {
+        const isGif = media.src.toLowerCase().endsWith('.gif');
+        return `
+          <button type="button"
+                  onclick="selectGallerySlide(${idx})"
+                  class="modal-thumb-btn relative w-24 h-14 shrink-0 rounded-lg bg-[#090d16] border border-gray-800 overflow-hidden flex items-center justify-center transition-all hover:opacity-100 cursor-pointer">
+            <img src="${media.src}"
+                 alt="${media.label}"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                 class="w-full h-full object-cover" />
+            <div style="display:none;" class="w-full h-full flex-col items-center justify-center text-gray-500">
+              <i class="${isGif ? 'fa-solid fa-film' : 'fa-regular fa-image'} text-xs text-cyan-400/80"></i>
+              <span class="font-mono text-[9px] mt-0.5">${isGif ? 'GIF' : 'IMG ' + (idx + 1)}</span>
+            </div>
+            ${isGif ? `<span class="absolute bottom-1 right-1 px-1 rounded bg-black/80 font-mono text-[9px] text-cyan-300">GIF</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      // Show/Hide Gallery Arrows if only 1 item
+      const showArrows = project.gallery.length > 1;
+      galleryPrevBtn.style.display = showArrows ? 'flex' : 'none';
+      galleryNextBtn.style.display = showArrows ? 'flex' : 'none';
+
+      selectGallerySlide(0);
+
+      // itch.io button visibility
+      const itchLink = document.getElementById('modal-itch-link');
+      if (project.itchUrl) {
+        itchLink.href = project.itchUrl;
+        itchLink.classList.remove('hidden');
+        itchLink.classList.add('inline-flex');
+      } else {
+        itchLink.classList.add('hidden');
+        itchLink.classList.remove('inline-flex');
+      }
+
+      document.getElementById('modal-repo-link').href = project.repoUrl;
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -605,65 +686,21 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.body.style.overflow = '';
+      activeProject = null;
     }
 
+    galleryPrevBtn.addEventListener('click', () => selectGallerySlide(activeMediaIndex - 1));
+    galleryNextBtn.addEventListener('click', () => selectGallerySlide(activeMediaIndex + 1));
     modalCloseBtn.addEventListener('click', closeProjectModal);
     modalDoneBtn.addEventListener('click', closeProjectModal);
     modal.addEventListener('click', (e) => {
       if (e.target === modal) closeProjectModal();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-        closeProjectModal();
-      }
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeProjectModal();
+      if (e.key === 'ArrowLeft') selectGallerySlide(activeMediaIndex - 1);
+      if (e.key === 'ArrowRight') selectGallerySlide(activeMediaIndex + 1);
     });
 
-    // 5. One-Click Copy to Clipboard with Toast Notification
-    let toastTimeout;
-    function copyToClipboard(text, label) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-
-      try {
-        document.execCommand('copy');
-        showToast(`Copied ${label}: ${text}`);
-      } catch (err) {
-        showToast(`Handle: ${text}`);
-      } finally {
-        document.body.removeChild(textarea);
-      }
-    }
-
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toast-message');
-      toastMsg.textContent = message;
-
-      toast.classList.remove('opacity-0', 'translate-y-3');
-      toast.classList.add('opacity-100', 'translate-y-0');
-
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-3');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2800);
-    }
-
-    // 6. Mobile Menu Toggle & Dynamic Year
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
+    // 4. One-Click Copy to Clipboard with Toast Notification
