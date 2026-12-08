@@ -413,6 +413,7 @@
       {
         id: "project-f",
         title: "Project F",
+        status: "Prototype",
         genres: ["Fighting Game", "2D"],
         engine: "Unity • C#",
         icon: "fa-solid fa-fist-raised",
@@ -437,6 +438,7 @@
       {
         id: "ngotok-3d",
         title: "Ngotok 3D",
+        status: "",
         genres: ["Strategy", "Action"],
         engine: "Unity • C#",
         icon: "fa-solid fa-ship",
@@ -457,6 +459,7 @@
       {
         id: "we-got-this-bro",
         title: "We Got This Bro",
+        status: "",
         genres: ["Action", "Co-op", "Local"],
         engine: "Unity • C#",
         icon: "fa-solid fa-gamepad",
@@ -478,6 +481,7 @@
       {
         id: "whack-and-wreck",
         title: "Whack and Wreck",
+        status: "",
         genres: ["Multiplayer"],
         engine: "Unity NGO • C#",
         icon: "fa-solid fa-hammer",
@@ -499,6 +503,7 @@
       {
         id: "witch-potion",
         title: "Witch Potion",
+        status: "",
         genres: ["Casual"],
         engine: "Unity • C#",
         icon: "fa-solid fa-flask",
@@ -548,10 +553,17 @@
 
           <!-- Title & Genre Badges -->
           <div class="p-5 flex items-center justify-between gap-3">
-            <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">
-              ${project.title}
-            </h3>
-            <div class="flex flex-wrap justify-end gap-1.5 font-mono text-[11px]">
+            <div class="flex items-center gap-2 min-w-0">
+              <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-cyan-400 transition-colors truncate">
+                ${project.title}
+              </h3>
+              ${project.status ? `
+                <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30 font-mono text-[10px] uppercase tracking-wider shrink-0">
+                  ${project.status}
+                </span>
+              ` : ""}
+            </div>
+            <div class="flex flex-wrap justify-end gap-1.5 font-mono text-[11px] shrink-0">
               ${project.genres.map(genre => `
                 <span class="px-2.5 py-0.5 rounded-md bg-gray-900 text-cyan-300 border border-gray-800">${genre}</span>
               `).join("")}
