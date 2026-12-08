@@ -106,14 +106,15 @@
   <main class="max-w-5xl mx-auto px-4 sm:px-6">
 
     <!-- ==================== COMPACT INTRO HEADER ==================== -->
-    <section id="hero" class="pt-12 pb-10 sm:pt-16 sm:pb-12">
-      <div class="max-w-3xl space-y-4">
+    <section id="hero" class="pt-12 pb-10 sm:pt-16 sm:pb-12 flex flex-col-reverse sm:flex-row items-center justify-between gap-8 sm:gap-12">
+      <!-- Left Column: All Profile Text & Buttons -->
+      <div class="w-full sm:flex-1 space-y-4">
         <div class="space-y-1.5">
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
             Fritz Abednego
           </h1>
           <p class="font-mono text-sm sm:text-base text-cyan-400">
-            Game Programmer & Gameplay Systems Architect
+            Game Programmer &amp; Gameplay Systems Architect
           </p>
         </div>
 
@@ -139,6 +140,13 @@
             <span>Email Me</span>
           </a>
         </div>
+      </div>
+
+      <!-- Right Column: Separated Profile Photo -->
+      <div class="shrink-0">
+        <img src="images/profile.png"
+             alt="Fritz Abednego"
+             class="w-36 h-36 sm:w-48 sm:h-48 md:w-56 md:h-56 rounded-2xl object-cover border border-gray-800 shadow-xl" />
       </div>
     </section>
 
