@@ -329,12 +329,12 @@
 
         <!-- Steam-Style Highlight Gallery -->
         <div class="space-y-3">
-          <!-- Main Stage Viewer -->
-          <div class="relative aspect-video w-full rounded-xl bg-[#090d16] border border-gray-800 overflow-hidden flex items-center justify-center group">
+          <!-- Main Stage Viewer (Natural size, no upscaling, max 1920x1080) -->
+          <div class="relative w-full min-h-[240px] max-h-[75vh] rounded-xl bg-[#090d16] border border-gray-800 overflow-hidden flex items-center justify-center p-2 group">
             <img id="modal-main-media" src="" alt="Gameplay highlight"
                  onerror="this.style.display='none'; document.getElementById('modal-media-fallback').style.display='flex';"
-                 class="w-full h-full object-cover" />
-            <div id="modal-media-fallback" style="display:none;" class="w-full h-full flex-col items-center justify-center gap-2 text-gray-500 p-6 text-center">
+                 class="w-auto h-auto max-w-[min(100%,1920px)] max-h-[min(70vh,1080px)] object-contain rounded-lg" />
+            <div id="modal-media-fallback" style="display:none;" class="w-full h-64 flex-col items-center justify-center gap-2 text-gray-500 p-6 text-center">
               <i id="modal-fallback-icon" class="fa-solid fa-gamepad text-4xl text-cyan-400/70"></i>
               <span id="modal-fallback-path" class="font-mono text-xs text-gray-400">images/project.png</span>
               <span class="text-[11px] text-gray-600">Upload your screenshot or .gif to this path in your GitHub repo</span>
